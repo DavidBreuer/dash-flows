@@ -11,6 +11,8 @@ import InputNode from './components/nodes/InputNode';
 import OutputNode from './components/nodes/OutputNode';
 import GroupNode from './components/nodes/GroupNode';
 import ToolbarNode from './components/nodes/ToolbarNode';
+import ArgStatementNode from './components/nodes/ArgStatementNode';
+import ArgArgumentNode from './components/nodes/ArgArgumentNode';
 
 // Node UI components
 import NodeStatusIndicator from './components/nodes/NodeStatusIndicator';
@@ -42,6 +44,8 @@ export {
     OutputNode,
     GroupNode,
     ToolbarNode,
+    ArgStatementNode,
+    ArgArgumentNode,
 
     // Node UI components
     NodeStatusIndicator,

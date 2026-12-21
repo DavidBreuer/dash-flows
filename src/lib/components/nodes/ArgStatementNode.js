@@ -1,0 +1,77 @@
+import React, { memo } from 'react';
+import PropTypes from 'prop-types';
+import { Handle, Position } from '@xyflow/react';
+
+/**
+ * ArgStatementNode — argumentation statement with per-qualifier facet handles.
+ * Structured like the React ArgNet StatementNode (text, qualifier rows, tags).
+ */
+const ArgStatementNode = memo(({ data, selected = false }) => {
+    const text = (data.text || '').trim() || '(empty)';
+    const qualifiers = data.qualifiers || [];
+    const tags = data.tags || [];
+
+    return (
+        <div className={`df-arg-stmt${selected ? ' selected' : ''}`}>
+            <Handle
+                type="target"
+                id="in"
+                position={Position.Left}
+                className="df-arg-handle df-arg-handle-in"
+            />
+            <div className="df-arg-stmt-text">{text}</div>
+            {qualifiers.length > 0 ? (
+                <div className="df-arg-quals">
+                    {qualifiers.map((q, i) => {
+                        const key = q.key || `q${i}`;
+                        return (
+                            <div key={key} className="df-arg-qual">
+                                <Handle
+                                    type="target"
+                                    id={`f:${key}`}
+                                    position={Position.Left}
+                                    className="df-arg-handle df-arg-facet-handle"
+                                />
+                                <span className="df-arg-qk">{key}</span>
+                                <span className="df-arg-qv">{q.value || ''}</span>
+                            </div>
+                        );
+                    })}
+                </div>
+            ) : null}
+            {tags.length > 0 ? (
+                <div className="df-arg-tags">
+                    {tags.map((t) => (
+                        <span key={t} className="df-arg-tag">
+                            #{t}
+                        </span>
+                    ))}
+                </div>
+            ) : null}
+            <Handle
+                type="source"
+                id="out"
+                position={Position.Right}
+                className="df-arg-handle"
+            />
+        </div>
+    );
+});
+
+ArgStatementNode.displayName = 'ArgStatementNode';
+
+ArgStatementNode.propTypes = {
+    data: PropTypes.shape({
+        text: PropTypes.string,
+        qualifiers: PropTypes.arrayOf(
+            PropTypes.shape({
+                key: PropTypes.string,
+                value: PropTypes.string,
+            })
+        ),
+        tags: PropTypes.arrayOf(PropTypes.string),
+    }).isRequired,
+    selected: PropTypes.bool,
+};
+
+export default ArgStatementNode;

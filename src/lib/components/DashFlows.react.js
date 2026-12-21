@@ -24,6 +24,7 @@ import {
 } from '@xyflow/react';
 import '@xyflow/react/dist/style.css';
 import '../styles/glass-theme.css';
+import '../styles/arg-nodes.css';
 import ELK from 'elkjs/lib/elk.bundled.js';
 import { toPng, toSvg, toJpeg } from 'html-to-image';
 
@@ -41,6 +42,8 @@ import InputNode from './nodes/InputNode';
 import OutputNode from './nodes/OutputNode';
 import GroupNode from './nodes/GroupNode';
 import ToolbarNode from './nodes/ToolbarNode';
+import ArgStatementNode from './nodes/ArgStatementNode';
+import ArgArgumentNode from './nodes/ArgArgumentNode';
 
 // Import built-in edge types
 import StraightEdge from './edges/StraightEdge';
@@ -61,6 +64,9 @@ const nodeTypes = {
     resizable: ResizableNode,
     circle: AnimatedCircleNode,
     toolbar: ToolbarNode,
+    // ArgNet argumentation nodes (structured qualifiers / undercut)
+    argStatement: ArgStatementNode,
+    argArgument: ArgArgumentNode,
     // Standard React Flow types
     default: DefaultNode,
     input: InputNode,
@@ -346,6 +352,42 @@ const FlowWithProvider = (props) => {
     // re-measure cycle into a "Maximum update depth exceeded" render loop.
     const prevNodesRef = useRef(null);
     const prevEdgesRef = useRef(null);
+
+    // Compare only graph identity (ignore RF measurement / selection churn).
+    const stableNodesKey = useCallback((list) => {
+        if (!list) return 'null';
+        return JSON.stringify(
+            list.map((n) => ({
+                id: n.id,
+                type: n.type,
+                position: n.position,
+                data: n.data,
+                parentId: n.parentId,
+                hidden: n.hidden,
+                className: n.className,
+                style: n.style,
+            }))
+        );
+    }, []);
+    const stableEdgesKey = useCallback((list) => {
+        if (!list) return 'null';
+        return JSON.stringify(
+            list.map((e) => ({
+                id: e.id,
+                source: e.source,
+                target: e.target,
+                sourceHandle: e.sourceHandle,
+                targetHandle: e.targetHandle,
+                type: e.type,
+                data: e.data,
+                label: e.label,
+                style: e.style,
+                markerEnd: e.markerEnd,
+                markerStart: e.markerStart,
+                hidden: e.hidden,
+            }))
+        );
+    }, []);
 
     // Track initialization
     const initialized = useRef(false);
@@ -751,42 +793,42 @@ const FlowWithProvider = (props) => {
         }
     }, [props.layoutOptions]);
 
-    // Sync nodes with props
+    // Sync nodes with props (ignore measurement/selection-only diffs)
     useEffect(() => {
-        if (props.nodes && JSON.stringify(props.nodes) !== JSON.stringify(nodes)) {
+        if (props.nodes && stableNodesKey(props.nodes) !== stableNodesKey(nodes)) {
             setNodes(props.nodes);
         }
-    }, [props.nodes]);
+    }, [props.nodes, stableNodesKey]);
 
     // Sync edges with props
     useEffect(() => {
-        if (props.edges && JSON.stringify(props.edges) !== JSON.stringify(edges)) {
+        if (props.edges && stableEdgesKey(props.edges) !== stableEdgesKey(edges)) {
             setEdges(props.edges);
         }
-    }, [props.edges]);
+    }, [props.edges, stableEdgesKey]);
 
     // Update props when nodes change (guarded: only emit on an actual change so
     // React Flow's re-measurement churn can't drive a setProps<->setNodes loop)
     useEffect(() => {
         if (nodes && nodes.length > 0) {
-            const serialized = JSON.stringify(nodes);
+            const serialized = stableNodesKey(nodes);
             if (serialized !== prevNodesRef.current) {
                 prevNodesRef.current = serialized;
                 props.setProps({ nodes });
             }
         }
-    }, [nodes]);
+    }, [nodes, stableNodesKey]);
 
     // Update props when edges change (same serialized-diff guard as nodes)
     useEffect(() => {
         if (edges) {
-            const serialized = JSON.stringify(edges);
+            const serialized = stableEdgesKey(edges);
             if (serialized !== prevEdgesRef.current) {
                 prevEdgesRef.current = serialized;
                 props.setProps({ edges });
             }
         }
-    }, [edges]);
+    }, [edges, stableEdgesKey]);
 
     // Compute nodeConnections when edges change
     useEffect(() => {
