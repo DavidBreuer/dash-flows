@@ -104,6 +104,10 @@
     top: 18% !important;
 }
 
+.df-arg-handle-out {
+    top: 18% !important;
+}
+
 /* Override dash-flows glass-theme -7px handle offsets so ports sit on the box edge. */
 .df-arg-stmt .react-flow__handle-left,
 .df-arg-arg .react-flow__handle-left {

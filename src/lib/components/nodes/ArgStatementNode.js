@@ -34,6 +34,12 @@ const ArgStatementNode = memo(({ data, selected = false }) => {
                                 />
                                 <span className="df-arg-qk">{key}</span>
                                 <span className="df-arg-qv">{q.value || ''}</span>
+                                <Handle
+                                    type="source"
+                                    id={`f:${key}`}
+                                    position={Position.Right}
+                                    className="df-arg-handle df-arg-facet-source-handle"
+                                />
                             </div>
                         );
                     })}
@@ -52,7 +58,7 @@ const ArgStatementNode = memo(({ data, selected = false }) => {
                 type="source"
                 id="out"
                 position={Position.Right}
-                className="df-arg-handle"
+                className="df-arg-handle df-arg-handle-out"
             />
         </div>
     );
