@@ -10,6 +10,12 @@ const ArgStatementNode = memo(({ data, selected = false }) => {
     const text = (data.text || '').trim() || '(empty)';
     const qualifiers = data.qualifiers || [];
     const tags = data.tags || [];
+    const reference = data.hasReference ? (
+        data.referenceUrl ? (
+            <a className="df-arg-reference nodrag" href={data.referenceUrl} target="_blank" rel="noopener noreferrer"
+                title="Open reference" aria-label="Open reference" onClick={(event) => event.stopPropagation()} />
+        ) : <span className="df-arg-reference" role="img" aria-label="Reference has no URL" title="Reference has no URL" />
+    ) : null;
 
     return (
         <div className={`df-arg-stmt${selected ? ' selected' : ''}`}>
@@ -19,7 +25,7 @@ const ArgStatementNode = memo(({ data, selected = false }) => {
                 position={Position.Left}
                 className="df-arg-handle df-arg-handle-in"
             />
-            <div className="df-arg-stmt-text">{text}</div>
+            <div className="df-arg-stmt-text">{reference}{text}</div>
             {qualifiers.length > 0 ? (
                 <div className="df-arg-quals">
                     {qualifiers.map((q, i) => {
@@ -54,6 +60,7 @@ const ArgStatementNode = memo(({ data, selected = false }) => {
                     ))}
                 </div>
             ) : null}
+            <div className="df-arg-weight" style={{ backgroundColor: data.weightColor }} title={`Weight: ${data.weight ?? 0}`} />
             <Handle
                 type="source"
                 id="out"
@@ -76,6 +83,10 @@ ArgStatementNode.propTypes = {
             })
         ),
         tags: PropTypes.arrayOf(PropTypes.string),
+        referenceUrl: PropTypes.string,
+        hasReference: PropTypes.bool,
+        weight: PropTypes.number,
+        weightColor: PropTypes.string,
     }).isRequired,
     selected: PropTypes.bool,
 };

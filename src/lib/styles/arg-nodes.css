@@ -2,6 +2,7 @@
 
 .df-arg-stmt,
 .df-arg-arg {
+    position: relative;
     min-width: 72px;
     max-width: 280px;
     background: #ffffff;
@@ -15,29 +16,58 @@
 }
 
 .df-arg-stmt {
-    border-left: 5px solid #2563eb;
+    border-left: 5px solid #343a40;
 }
 
 .df-arg-arg {
-    border-left: 5px solid #eab308;
+    border-left: 5px solid #6c757d;
 }
 
 .df-arg-stmt.selected {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 2px #93c5fd;
+    border-color: #343a40;
+    box-shadow: 0 0 0 2px #868e96;
 }
 
 .df-arg-arg.selected {
-    border-color: #eab308;
-    box-shadow: 0 0 0 2px #fde047;
+    border-color: #6c757d;
+    box-shadow: 0 0 0 2px #adb5bd;
+}
+
+.df-arg-reference {
+    display: inline-block;
+    width: 12px;
+    height: 14px;
+    margin-right: 4px;
+    vertical-align: text-bottom;
+    background: center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 18' fill='none' stroke='%23000' stroke-width='1.3' stroke-linejoin='round'%3E%3Cpath d='M2 1h8l4 4v12H2z'/%3E%3Cpath d='M10 1v4h4'/%3E%3C/svg%3E");
+}
+
+.df-arg-arg-empty .df-arg-reference {
+    position: absolute;
+    z-index: 1;
+    top: auto;
+    right: 0;
+    bottom: calc(100% + 10px);
+    margin-right: 0;
+}
+
+.df-arg-weight {
+    height: 4px;
+    width: 100%;
+}
+
+.df-arg-arg-empty .df-arg-weight {
+    position: absolute;
+    top: 100%;
 }
 
 .df-arg-arg-empty {
     min-width: 30px;
     max-width: 30px;
     width: 30px;
-    height: 14px;
-    min-height: 14px;
+    box-sizing: border-box;
+    height: 20px;
+    min-height: 20px;
     padding: 0;
     overflow: visible;
 }
@@ -100,12 +130,9 @@
     border-radius: 50% !important;
 }
 
-.df-arg-handle-in {
-    top: 18% !important;
-}
-
+.df-arg-handle-in,
 .df-arg-handle-out {
-    top: 18% !important;
+    top: 10px !important;
 }
 
 /* Override dash-flows glass-theme -7px handle offsets so ports sit on the box edge. */
